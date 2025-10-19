@@ -1,0 +1,196 @@
+*{
+ margin: 0;
+padding: 0;
+
+}
+
+header {
+     display: flex;                /* Contenedor flexible */
+      align-items: center;          /* Centra verticalmente los hijos */
+      justify-content:center; /* Separa extremos (logo | nav | buscador) */
+      background: #000000;
+      padding: 10px 20px;
+      color: white;
+    }
+ 
+    /* ====== Menú principal ====== */
+    /* 'nav ul' → selector compuesto (descendiente) */
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex; /* Menú en horizontal */
+      gap: 0;        /* Puede usarse 'gap' (propiedad avanzada) para separar ítems */
+    }
+
+
+    /* 'nav ul li' → cada ítem del menú.
+       'position: relative' es CLAVE para posicionar el submenú absoluto respecto a este li. */
+    nav ul li {
+      position: relative; /* Establece contexto de posicionamiento para el submenú */
+    }
+    /* 'nav ul li a' → estilo base de los enlaces del menú */
+    nav ul li a {
+      display: block;
+      padding: 10px 15px;
+      color: white;
+      text-decoration: none;
+      transition: background 0.25s ease;
+    }
+
+    /* Hover del enlace principal */
+    nav ul li a:hover {
+      background:  #000000d7;
+    }
+
+    /* ====== Submenú ======
+       Estructura: <li> → <a> + <ul> (este <ul> es el submenú).
+       Selector compuesto: 'nav ul li ul' (un ul anidado dentro del li del menú principal). */
+    nav ul li ul {
+      display: none;         /* Oculto inicialmente */
+      position: absolute;    /* Se despliega flotando */
+      top: 100%;             /* Aparece debajo del ítem padre */
+      left: 0;
+      background: #000000d7;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      min-width: 180px;      /* Ancho mínimo del dropdown */
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.53); /* Sombra sutil (propiedad avanzada para profundidad) */
+      border-radius: 6px;    /* Esquinas suaves */
+      overflow: hidden;      /* Recorta bordes de hijos */
+    }
+
+    /* Estilo de enlaces dentro del submenú
+       Selector compuesto más específico: 'nav ul li ul li a' */
+    nav ul li ul li a {
+      padding: 10px 12px;
+      white-space: nowrap;   /* Evita saltos de línea desordenados */
+      transition:  0.2s ease;
+    }
+ 
+    /* Hover para opciones del submenú */
+    nav ul li ul li a:hover {
+      background: #626060d7;
+    }
+
+    /* ====== Interacción (mostrar submenú al hover) ======
+       Selector compuesto con pseudoclase:
+       'nav ul li:hover ul' = cuando el li está en hover, muestra su ul hijo (submenú). */
+    nav ul li:hover ul {
+      display: block;
+    }
+
+
+
+h1{
+    text-align: center; 
+    color: #000000; 
+    font-family:'Courier New', Courier, monospace;
+    font-size: 50px;
+    background-color: #e6e6e6; 
+    margin-top: 0;
+
+
+}
+
+p {
+    text-align: center;
+    font-size: 20px;
+    margin: 20px 0;
+    color: #202020;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+
+
+img {
+   
+    margin: 20px auto; 
+    height: 500px;
+    width: 500px; 
+    display:flex;
+    position: relative;
+    z-index: 3;
+  
+}
+
+
+body{
+  background-color:rgba(81, 78, 82, 0.556);
+
+}
+.fondo_rojo{
+background-color:rgba(254, 76, 76, 0.556);
+
+
+
+
+}
+
+.fondo_verde{
+background-color:rgba(72, 147, 88, 0.8);
+
+
+
+}
+
+.fondo_azul{
+background-color:rgba(41, 40, 97, 0.774);
+
+
+
+}
+
+
+
+
+
+
+.circulo{
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: animacion 5s forwards;
+  z-index: -1;
+}
+
+
+
+
+.chico{
+  width: 500px;
+  height: 500px;
+  left: -300px;
+  bottom: -10px;
+  opacity: 0.7;
+}
+
+.mediano{
+  width: 700px;
+  height: 700px;
+  left: -400px;
+  bottom: -100px;
+   opacity: 0.5;
+}
+
+.grande{
+  width: 900px;
+  height: 900px;
+  left: -500px;
+  bottom: -200px;
+  opacity: 0.2;
+}
+
+
+
+
+@keyframes animacion {
+  0% {
+    transform: scale(0.8);
+  }
+
+  100% {
+    transform: scale(1.2);
+  }
+}
